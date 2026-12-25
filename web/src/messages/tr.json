@@ -9,6 +9,8 @@
     "members": "Üyeler",
     "signIn": "Oturum açma",
     "apiTokens": "API belirteçleri",
+    "auditLog": "Denetim kaydı",
+    "backups": "Yedekler",
     "account": "Hesap",
     "loading": "Yükleniyor",
     "reading": "Siteler ve vekil sunucunun durumu okunuyor."
@@ -272,6 +274,14 @@
     "signin": {
       "title": "Oturum açma",
       "description": "OpenAsy Identity, Keycloak ya da Microsoft Entra ID gibi oturum açılabilecek kimlik sağlayıcıları ve gruplarının hangi rolü verdiği."
+    },
+    "audit-log": {
+      "title": "Denetim kaydı",
+      "description": "Kim ne yaptı ve ne reddedildi."
+    },
+    "backups": {
+      "title": "Yedekler",
+      "description": "Bu ürünün veritabanı kopyaları ve geri yükleme."
     },
     "tokens": {
       "title": "API belirteçleri",

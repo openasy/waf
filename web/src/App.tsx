@@ -36,13 +36,25 @@ import {
   type ProductId,
   type Tone,
 } from "@openasy/ui";
-import { AccountSettings, AuthGate, MembersSettings, SignInSettings, TokensSettings, useAccountMenu, useAuth, useInstallBrand } from "@openasy/auth/react";
+import {
+  AccountSettings,
+  AuditLog,
+  AuthGate,
+  BackupsSettings,
+  MembersSettings,
+  SignInSettings,
+  TokensSettings,
+  useAccountMenu,
+  useAuth,
+  useInstallBrand,
+} from "@openasy/auth/react";
 import colophon from "virtual:openasy-colophon";
 import {
   Activity,
   Ban,
   BookOpen,
   Copy,
+  DatabaseBackup,
   FileCode2,
   Globe,
   KeyRound,
@@ -51,6 +63,7 @@ import {
   LogOut,
   Pencil,
   Plus,
+  ScrollText,
   ShieldCheck,
   Trash2,
   UserRound,
@@ -78,7 +91,7 @@ import { useT, type T, viewerLocale, setViewerLocale, fixed } from "./i18n.ts";
 import { nextId, PATCH_KINDS, PATCH_PARAMETER, PATCH_PATH, virtualPatch, type PatchKind } from "./patch.ts";
 import { search } from "./search.ts";
 
-const PAGES = ["traffic", "blocked", "rules", "custom", "sites", "exclusions", "account", "members", "signin", "tokens"] as const;
+const PAGES = ["traffic", "blocked", "rules", "custom", "sites", "exclusions", "account", "members", "signin", "tokens", "audit-log", "backups"] as const;
 type Page = (typeof PAGES)[number];
 /** The first path segments that are pages of this UI, for followLinks. */
 export const PATHS = [...PAGES];
@@ -1278,7 +1291,7 @@ function ExclusionDialog({
 // ---------------------------------------------------------------- Shell
 
 /** Account, Members, Sign-in and API tokens: the screens come from @openasy/auth. */
-function SettingsPage({ page }: { page: "account" | "members" | "signin" | "tokens" }) {
+function SettingsPage({ page }: { page: "account" | "members" | "signin" | "tokens" | "audit-log" | "backups" }) {
   const t = useT();
   const { signOut, can } = useAuth();
   if (page !== "account" && !can("admin")) return <EmptyState title={t("settingsPage.adminsOnly")}>{t("settingsPage.askAnAdmin")}</EmptyState>;
@@ -1295,7 +1308,19 @@ function SettingsPage({ page }: { page: "account" | "members" | "signin" | "toke
           )
         }
       />
-      {page === "account" ? <AccountSettings /> : page === "members" ? <MembersSettings /> : page === "signin" ? <SignInSettings /> : <TokensSettings />}
+      {page === "account" ? (
+        <AccountSettings />
+      ) : page === "members" ? (
+        <MembersSettings />
+      ) : page === "signin" ? (
+        <SignInSettings />
+      ) : page === "tokens" ? (
+        <TokensSettings />
+      ) : page === "audit-log" ? (
+        <AuditLog />
+      ) : (
+        <BackupsSettings />
+      )}
     </>
   );
 }
@@ -1361,12 +1386,14 @@ function Product() {
           { id: "members", label: msg("product.members"), icon: Users },
           { id: "signin", label: msg("product.signIn"), icon: LogIn },
           { id: "tokens", label: msg("product.apiTokens"), icon: KeyRound },
+          { id: "audit-log", label: msg("product.auditLog"), icon: ScrollText },
+          { id: "backups", label: msg("product.backups"), icon: DatabaseBackup },
         ]
       : []),
     { id: "account", label: msg("product.account"), icon: UserRound },
   ];
   const roleName = me.user.role.charAt(0).toUpperCase() + me.user.role.slice(1);
-  const settings = page === "account" || page === "members" || page === "signin" || page === "tokens";
+  const settings = page === "account" || page === "members" || page === "signin" || page === "tokens" || page === "audit-log" || page === "backups";
 
   return (
     <AppShell
@@ -1389,7 +1416,7 @@ function Product() {
       onLanguageChange={(code) => setLocale(toLocale(code))}
     >
       {settings ? (
-        <SettingsPage page={page as "account" | "members" | "signin" | "tokens"} />
+        <SettingsPage page={page as "account" | "members" | "signin" | "tokens" | "audit-log" | "backups"} />
       ) : !summary || !sites ? (
         <EmptyState title={msg("product.loading")} icon={<ShieldCheck />}>
           {msg("product.reading")}

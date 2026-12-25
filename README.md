@@ -80,6 +80,8 @@ shop.example.com {
 | `WAF_PUBLIC_URL` | `http://localhost:8080` | The address people open, with `https://` behind your TLS proxy |
 | `OPENASY_TRUSTED_PROXIES` | | Addresses or CIDRs whose `X-Forwarded-For` names the client, such as your TLS proxy. None by default (ADR 0026) |
 | `OPENASY_PRODUCTS` | | The install's OpenAsy products, for the product switcher |
+| `OPENASY_BACKUP_DIR` | `backups/` next to the database | Where the encrypted copies of the database go, one a day and one before each upgrade. Better on another disk; [how to restore one](https://github.com/openasy/auth#backups) |
+| `OPENASY_BACKUP_KEEP` | `7,4,12` | How many daily, weekly and monthly copies to keep, or `off` |
 | `WAF_RETENTION_DAYS` | `30` | How long matched requests and traffic counts are kept |
 | `WAF_SECRETS_KEY_FILE` | `/run/secrets/openasy-kek` | 32-byte key-encryption key |
 | `WAF_DATA` | `/data` | The SQLite file |

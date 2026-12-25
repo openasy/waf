@@ -9,6 +9,8 @@
     "members": "Members",
     "signIn": "Sign-in",
     "apiTokens": "API tokens",
+    "auditLog": "Audit log",
+    "backups": "Backups",
     "account": "Account",
     "loading": "Loading",
     "reading": "Reading the sites and the proxy's state."
@@ -272,6 +274,14 @@
     "signin": {
       "title": "Sign-in",
       "description": "Identity providers people can sign in with, such as OpenAsy Identity, Keycloak or Microsoft Entra ID, and which of their groups give which role."
+    },
+    "audit-log": {
+      "title": "Audit log",
+      "description": "Who did what, and what was refused."
+    },
+    "backups": {
+      "title": "Backups",
+      "description": "Copies of this product's database, and how to restore one."
     },
     "tokens": {
       "title": "API tokens",
